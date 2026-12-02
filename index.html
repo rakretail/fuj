@@ -1542,12 +1542,35 @@ button.cx-duty:hover{border-color:var(--gold-2);transform:translateY(-1px)}
   body.exm .hc-side:first-child .eyebrow,body.exm .ops-chip,body.exm .hero-who .loc,body.exm .hero-who br{display:none}
   body.exm .hc-side:first-child b{font-size:1.25rem}
   body.exm .hero .ticker{padding:10px 14px;min-height:0}
-  body.exm .feed-line{font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body.exm .feed-line{font-size:.8rem}
   body.exm .exm-mine{margin-top:0}
   .exm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .exm-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:700 .7rem var(--font-ui);color:var(--ink-2);animation:v34rise .45s var(--ease) calc(var(--i)*.04s) both}
   .exm-grid button i{font-style:normal;font-size:1.3rem;line-height:1}
   body.exf .exm-back{display:flex;position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:61;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:0;font:800 .72rem var(--font-ui);color:#1B140A;background:linear-gradient(135deg,#F6E7C1,#C9A96E 45%,#A8854B);box-shadow:0 12px 26px -10px rgba(168,133,75,.9)}
+}
+
+/* ---------- phone & small-tablet alignment (all users) ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+@media (max-width:760px){
+  .row3,.row21,.ep-pair,.grid-2{grid-template-columns:minmax(0,1fr)!important}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .panel,.kpi,.card{min-width:0}
+  .ticker{flex-wrap:wrap;row-gap:6px;padding:10px 16px}
+  .ticker .ticker-label{order:0}
+  .ticker .feed-count{order:1;margin-left:auto}
+  .ticker .feed-line{order:2;flex:1 1 100%;font-size:.8rem}
+  .btn,.btn.wide{white-space:normal;text-align:center;line-height:1.3}
+  .adm-card-head{flex-direction:column;align-items:flex-start;gap:2px}
+  .bv-form .btn{flex:1 1 100%}
+  .sp-foot{justify-content:flex-start;column-gap:14px}
+  .sp-head{flex-wrap:wrap}
+  .ch-row,.share-legend>*{min-width:0}
+  .card.cx .card-top{gap:8px}
+  .card.cx .card-meta{display:none}
+  .cx-duty{padding:4px 7px;font-size:.66rem}
+  #bravoBanner{padding:14px 16px;gap:12px}
+  #bravoBanner b{font-size:1.15rem}
 }
 
 </style>
@@ -6936,7 +6959,7 @@ function dutyGate(name, retry) {
     };
     window.bravoFeed = function () {
         const b = currentBravo(); if (!b) return [];
-        const note = b.note ? ` ${esc(String(b.note).replace(/\s+/g, " "))}` : "";
+        const note = b.note ? ` “${esc(String(b.note).replace(/\s+/g, " "))}” — ${esc(b.by || "Management")}` : "";
         return [`<span class="feed-pill bravo">BRAVO · ${esc(b.month.toUpperCase())}</span>${esc(b.name)} is our Bravo of the Month — congratulations!${note}`];
     };
     window.personRole = function (name) {
@@ -6954,7 +6977,7 @@ function dutyGate(name, retry) {
         const C = ["#E6CD9C", "#C9A96E", "#7EA8D8", "#fff"], conf = Array.from({ length: 14 }, (_, i) =>
             `<i class="bb-conf" style="left:${(i * 37) % 100}%;background:${C[i % 4]};animation-duration:${3 + (i % 5) * .7}s;animation-delay:-${(i * .45).toFixed(2)}s"></i>`).join("");
         el.innerHTML = `${conf}<span class="bb-trophy">🏆</span><div><small>Bravo of ${esc(b.label)}</small><b>${esc(b.name)}</b>
-            <p>${b.note ? "“" + esc(b.note) + "” · " : ""}chosen by ${esc(b.by || "management")}</p></div>`;
+            ${b.note ? `<p>“${esc(b.note)}” — ${esc(b.by || "Management")}</p>` : ""}</div>`;
         el.hidden = false;
     }
 
@@ -6970,9 +6993,9 @@ function dutyGate(name, retry) {
         const opts = [...executives].sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b))
             .map((n, i) => `<option value="${esc(n)}"${cur ? (cur.name === n ? " selected" : "") : (i === 0 ? " selected" : "")}>${esc(n)} — ${fmt(Math.max(0, counts[n] || 0))} in ${MONTHS[+k.slice(5) - 1].slice(0, 3)}</option>`).join("");
         const hist = Object.entries((settings && settings.bravo) || {}).filter(([, v]) => v && v.name).sort((a, b) => b[0].localeCompare(a[0]))
-            .map(([kk, v]) => `<li><b>${esc(keyLabel(kk))}</b><span>${esc(v.name)} · by ${esc(v.by || "—")}</span></li>`).join("");
+            .map(([kk, v]) => `<li><b>${esc(keyLabel(kk))}</b><span>${esc(v.name)}</span></li>`).join("");
         el.innerHTML = `
-            ${cur ? `<div class="bv-cur"><span style="font-size:1.6rem">🏆</span><div><b>${esc(cur.name)}</b><small>Bravo of ${esc(cur.label)} · chosen by ${esc(cur.by || "—")}${cur.ts ? " on " + new Date(cur.ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}</small></div></div>` : ""}
+            ${cur ? `<div class="bv-cur"><span style="font-size:1.6rem">🏆</span><div><b>${esc(cur.name)}</b><small>Bravo of ${esc(cur.label)}${cur.note ? ` · “${esc(cur.note)}” — ${esc(cur.by || "Management")}` : ""}</small></div></div>` : ""}
             <div class="adm-card"><div class="adm-card-head"><b>${cur ? "Change" : "Choose"} the Bravo</b><span class="panel-sub">sales performance &amp; overall contribution</span></div>
               <div class="bv-form">
                 <label>Bravo for<span class="bv-month">${esc(keyLabel(k))}<small>automatic · previous month</small></span></label>
@@ -7075,10 +7098,20 @@ function dutyGate(name, retry) {
         if (x === "pin") return openChangePin();
         if (x === "out") return logout();
     }
+    let landed = "";
     function apply() {
         let me = "", mgr = true;
         try { me = getCurrentExec(); mgr = isManager(); } catch (e) {}
         const on = !!me && !mgr && mq.matches && !!window.__appBooted;
+        // every sign-in / app open lands on the dashboard with the card, never on a page left open last time
+        const sess = window.__appBooted && me ? me + "|" + (mgr ? "m" : "e") : "";
+        if (sess && sess !== landed) {
+            landed = sess;
+            try { setView("dash", true); } catch (e) {}
+            if (on) { document.body.classList.remove("exf"); document.body.classList.add("exm"); }
+            setTimeout(() => window.scrollTo({ top: 0 }), 250);
+        }
+        if (!sess) landed = "";
         if (!on) { document.body.classList.remove("exm", "exf"); sheetOpen(false); return; }
         build();
         if (!document.body.classList.contains("exf")) document.body.classList.add("exm");
