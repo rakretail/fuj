@@ -1275,6 +1275,45 @@ body:not(.is-mgr) .mgr-only{display:none!important}
 .peak-bars .pb i.top::after{content:"";position:absolute;inset:-4px -3px;border-radius:7px;border:1.5px solid var(--gold);opacity:0;animation:goPing 2.2s ease-out infinite}
 .peak-bars .px{display:flex;justify-content:space-between;font-size:.6rem;font-weight:700;color:var(--faint)}
 @keyframes pbUp{from{transform:scaleY(0)}}
+/* v4.1 · deletion log */
+.al-row.deleted .al-icon{background:var(--bad-bg);color:var(--bad)}
+.al-row.deleted.restored{opacity:.62}
+.al-tag.del{background:var(--bad-bg)!important;color:var(--bad)!important}
+.al-tag.ok{background:var(--ok-bg)!important;color:var(--ok)!important}
+.al-orig{display:block;margin-top:3px;font-size:.68rem;font-weight:600;color:var(--faint)}
+.al-clean{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,var(--warn-bg),transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);font-size:.78rem;font-weight:600;color:var(--ink-2)}
+.adm-del-head{margin:14px 2px 6px;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bad)}
+.adm-person.del{opacity:.75}
+
+/* =====================================================================
+   v4.1 · CRYSTAL POLISH — aurora field, glass depth, gloss, motion
+   ===================================================================== */
+body{isolation:isolate}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+  background:radial-gradient(36vmax 28vmax at 85% 6%,rgba(201,169,110,.30),transparent 62%),radial-gradient(32vmax 28vmax at 6% 30%,rgba(45,93,138,.18),transparent 62%),
+  radial-gradient(40vmax 30vmax at 60% 96%,rgba(126,168,216,.22),transparent 64%);animation:cpAurora 40s ease-in-out infinite alternate}
+body.dark::before{background:radial-gradient(36vmax 28vmax at 85% 6%,rgba(212,180,124,.12),transparent 62%),radial-gradient(32vmax 28vmax at 6% 30%,rgba(45,93,138,.3),transparent 62%),radial-gradient(40vmax 30vmax at 60% 96%,rgba(60,110,170,.18),transparent 64%)}
+@keyframes cpAurora{50%{transform:translate3d(-3vmax,2vmax,0) rotate(4deg)}100%{transform:translate3d(2vmax,-2vmax,0) rotate(-3deg)}}
+.panel,.kpi,.card{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.kpi:hover,.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(14,26,46,.05),0 40px 70px -34px rgba(14,26,46,.42)}}
+.kpi{position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);opacity:0}
+@media (hover:hover){.kpi:hover::after{animation:cpGloss 1s cubic-bezier(.16,1,.3,1)}}
+@keyframes cpGloss{0%{left:-60%;opacity:0}20%{opacity:1}100%{left:130%;opacity:0}}
+.ai-ic{background:linear-gradient(135deg,#F6E7C1,#A8854B)!important;color:#1B140A!important;box-shadow:0 0 0 4px rgba(201,169,110,.16),0 0 16px rgba(201,169,110,.55);animation:cpPulse 3.2s ease-in-out infinite}
+@keyframes cpPulse{50%{box-shadow:0 0 0 7px rgba(201,169,110,.08),0 0 24px rgba(201,169,110,.75)}}
+.ai-chip{margin-left:auto;font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink,#5E4723);padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,rgba(246,231,193,.8),rgba(201,169,110,.3));border:1px solid rgba(201,169,110,.4)}
+body.dark .ai-chip{color:#F3E3C2;background:rgba(212,180,124,.12)}
+.ins{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card),var(--card-2));animation:cpRise .6s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*.06s) both;transition:transform .3s,box-shadow .3s}
+.ins:hover{transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(14,26,46,.45)}
+.ins-ic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;font-size:.8rem;font-weight:800;filter:none;background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
+.ins.up .ins-ic{background:var(--ok-bg);color:var(--ok)} .ins.down .ins-ic{background:var(--bad-bg);color:var(--bad)} .ins.warn .ins-ic{background:var(--warn-bg);color:var(--warn)}
+@keyframes cpRise{from{opacity:0;transform:translateY(10px)}}
+.ctl button{transition:transform .15s cubic-bezier(.16,1,.3,1),box-shadow .2s,filter .2s}
+.ctl button:active{transform:scale(.9)}
+.ctl button[data-act="inc"]:hover{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){body::before,.ai-ic,.ins{animation:none!important}}
+@media print{body::before{display:none}}
 </style>
 </head>
 <body>
@@ -1546,7 +1585,7 @@ body:not(.is-mgr) .mgr-only{display:none!important}
           </div>
         </div>
         <div class="row21">
-          <div class="panel"><div class="panel-head"><h3 class="panel-title"><span class="ic">✧</span>Smart insights</h3></div><div class="ins-grid" id="insights"></div></div>
+          <div class="panel"><div class="panel-head"><h3 class="panel-title"><span class="ic ai-ic">✦</span>AI insights</h3><span class="ai-chip">Live · updates with every entry</span></div><div class="ins-grid" id="insights"></div></div>
           <div class="panel">
             <div class="panel-head"><h3 class="panel-title"><span class="ic">◔</span>Team share</h3><span class="panel-sub">This month</span></div>
             <div class="share-wrap"><canvas id="shareChart"></canvas><div class="share-center"><b id="shareTotal">0</b><span id="shareNoun">inquiries</span></div></div>
@@ -1606,7 +1645,7 @@ body:not(.is-mgr) .mgr-only{display:none!important}
         <div class="panel" id="activityLog" hidden>
           <div class="panel-head">
             <h3 class="panel-title"><span class="ic">≡</span>Live activity log <span class="panel-sub" id="al-count">0 events</span></h3>
-            <div class="seg" id="al-filters"><button class="active" data-filter="all">All</button><button data-filter="today">Today</button><button data-filter="proxy">On behalf</button><button data-filter="phone">Phone</button><button data-filter="minus">Corrections</button></div>
+            <div class="seg" id="al-filters"><button class="active" data-filter="all">All</button><button data-filter="today">Today</button><button data-filter="proxy">On behalf</button><button data-filter="phone">Phone</button><button data-filter="deleted">🗑 Deleted</button></div>
           </div>
           <p class="panel-sub" id="alDelNote" hidden style="margin:-4px 0 10px">Managers can permanently delete a wrong entry with the bin — every total, chart and report updates straight away.</p>
           <input type="search" class="field al-search" id="alSearch" placeholder="Search the log by name…" autocomplete="off" hidden>
@@ -1744,7 +1783,7 @@ body:not(.is-mgr) .mgr-only{display:none!important}
       </div>
       <div class="adm-help"><b>Permanent removal</b>
         <ul><li>The bin deletes a walk-in or phone entry for good. Totals, charts, the leaderboard and Excel reports update straight away.</li>
-          <li>Use it for entries that should never exist — test taps, duplicates, the wrong person. For a normal slip, the − button or <b>Undo</b> is enough.</li></ul>
+          <li>Use it for entries that should never exist — test taps, duplicates, the wrong person. For a normal slip, the − button (it deletes the latest entry) or <b>Undo</b> is enough.</li></ul>
       </div>
     </section>
 
@@ -2518,6 +2557,8 @@ let walkinChart, compareChart, shareChart, detChart;
 let compareRange = "week";
 let trendView = "daily";
 let activityFilter = "all";
+let deletionLog = [];          // v4.1 · who removed which entry (manager-only view) — stores/{id}/deletions
+let legacyPairs = [];          // old "−1" rows still in the database, matched to the entry they cancelled
 let scoreSort = { key: "month", dir: -1 };
 
 // Inquiry categories. Records without a "type" field are walk-ins (all history before phone tracking).
@@ -2838,10 +2879,16 @@ function initAppLogic() {
     window.dbOnValue(R("walkins"), snap => {
         const rows = [];
         snap.forEach(c => { const v = c.val(); if (v && typeof v === "object") rows.push(Object.assign({ _key: c.key }, v)); });
-        historyData = rows;
+        const net = netCorrections(rows);
+        historyData = net.rows; legacyPairs = net.pairs;
         dataReady.walkins = true;
         renderAll();
     });
+    window.dbOnValue(R("deletions"), snap => {
+        const rows = []; snap.forEach(c => { const v = c.val(); if (v && typeof v === "object") rows.push(Object.assign({ _key: c.key }, v)); });
+        deletionLog = rows.sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+        if (isManager()) { renderActivityLog(); if (FEATURES.logDelete && $("adminPanel").classList.contains("active")) { try { renderAdminEntries(); } catch (e) {} } }
+    }, () => { deletionLog = []; });
     window.dbOnValue(window.dbRef(window.db, ".info/connected"), snap => {
         const on = !!snap.val(), p = $("connPill");
         p.className = "pill " + (on ? "on" : "off");
@@ -3163,8 +3210,8 @@ function update(name, val, type) {
     const who = getCurrentExec(), pin = getCurrentPin();
     if (!who || !pin) { alert("Session expired. Please log in again."); clearCurrentSession(); location.reload(); return; }
     if (!isManager() && name !== who) { toast(`You're logged in as ${who} — you can only log your own entries.`, 3000); return; }
-    // Corrections only undo today's entries, so a −1 can never push today below zero or quietly change a past day.
-    if (val < 0 && A && ((((A.exec[name] || {}).mixD) || {})[type] || 0) <= 0) { toast(`${name} has no ${many} logged today to remove.`, 3000); return; }
+    // v4.1 · − never logs a −1. It deletes the latest of today's entries for that person, and the deletion goes to the admin log.
+    if (val < 0) { removeLatest(name, type); return; }
     // v4: nobody logs for an executive who has no working hours today (self check-in, or manager/admin assigns first)
     if (!dutyGate(name, () => update(name, val, type))) return;
     if (!navigator.geolocation) { alert("This device can't share its location, so entries can't be verified."); return; }
@@ -3184,7 +3231,7 @@ function update(name, val, type) {
             if (type === "phone") entry.type = "phone";      // no type = walk-in, same as all older records
             const ref = window.dbPush(R("walkins"), entry);
             if (ref && ref.catch) ref.catch(() => alert("That entry was rejected by the server. Please log in again."));
-            toast(`${val > 0 ? `✅ +1 ${what} for` : `↩️ 1 ${what} removed from`} ${name}`, 6000, { label: "UNDO", fn: () => undoEntry(ref, entry) });
+            toast(`✅ +1 ${what} for ${name}`, 6000, { label: "UNDO", fn: () => undoEntry(ref, entry) });
             if (navigator.vibrate) navigator.vibrate(15);
         },
         err => {
@@ -3198,13 +3245,103 @@ function update(name, val, type) {
     );
 }
 
-// Undo removes the entry itself; if the database doesn't allow deletes, it logs an offsetting correction instead.
-function undoEntry(ref, entry) {
-    const offset = () => window.dbPush(R("walkins"), Object.assign({}, entry, { count: -entry.count, timestamp: Date.now() }));
-    let p;
-    try { p = window.dbRemove(ref); } catch (e) { p = Promise.reject(e); }
-    Promise.resolve(p).then(() => toast("Undone."), () => { offset(); toast("Undone (saved as a correction)."); });
+// ================================================================
+//  v4.1 · CLEAN RECORDS — "−" deletes, it never logs a −1.
+//  Every removal (−, Undo, manager bin, clean-up) is written to
+//  stores/{id}/deletions so managers can see who removed what.
+// ================================================================
+const pendingDel = new Set();
+function todaysLatest(name, type) {
+    const sod = new Date(); sod.setHours(0, 0, 0, 0);
+    return historyData.filter(h => h && h._key && !pendingDel.has(h._key) && h.executive === name && entryType(h) === type && (+h.count || 0) > 0 && h.timestamp >= +sod)
+        .sort((a, b) => b.timestamp - a.timestamp)[0] || null;
 }
+function stripEntry(ev) { const o = {}; for (const k in ev) if (k[0] !== "_") o[k] = ev[k]; return o; }
+async function logDeletion(ev, how, extra) {
+    const e = stripEntry(ev), rec = Object.assign({
+        key: ev._key || "", executive: e.executive || "", type: entryType(e), count: +e.count || 0,
+        entryTs: e.timestamp || 0, entryBy: e.submittedBy || "", deletedBy: getCurrentExec() || "Unknown",
+        deletedRole: isManager() ? "manager" : "executive", deletedAt: Date.now(), how
+    }, extra || {});
+    rec.entry = e;   // the full original row, so Undo / a manager can put it back exactly as it was
+    try { await window.dbSet(R("deletions/" + (ev._key || ("x" + Date.now()))), rec); } catch (err) { console.warn("Deletion log write failed", err); }
+    return rec;
+}
+async function deleteEntry(ev, how, extra) {
+    if (!ev || !ev._key) throw new Error("no key");
+    pendingDel.add(ev._key);
+    try { await window.dbRemove(R("walkins/" + ev._key)); }
+    catch (err) { pendingDel.delete(ev._key); throw err; }
+    pendingDel.delete(ev._key);
+    return logDeletion(ev, how, extra);
+}
+async function restoreEntry(rec) {
+    if (!rec || !rec.key || !rec.entry) return;
+    await window.dbSet(R("walkins/" + rec.key), rec.entry);
+    try { await window.dbSet(R("deletions/" + rec.key + "/restoredAt"), Date.now()); await window.dbSet(R("deletions/" + rec.key + "/restoredBy"), getCurrentExec() || "Unknown"); } catch (e) {}
+}
+function removeLatest(name, type) {
+    const what = type === "phone" ? "phone inquiry" : "walk-in", many = type === "phone" ? "phone inquiries" : "walk-ins";
+    const ev = todaysLatest(name, type);
+    if (!ev) { toast(`${name} has no ${many} logged today to remove.`, 3000); return; }
+    const t = new Date(ev.timestamp).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    deleteEntry(ev, "minus").then(rec => {
+        toast(`🗑 Removed ${name}'s ${what} from ${t}`, 6000, { label: "UNDO", fn: () => restoreEntry(rec).then(() => toast("Restored."), () => toast("Couldn't restore — check the connection.")) });
+        if (navigator.vibrate) navigator.vibrate([10, 40, 10]);
+    }, () => alert("Couldn't remove that entry. Check the connection — the server must allow deleting walk-in entries."));
+}
+// Undo of a + removes the entry it just created (and records who did it).
+function undoEntry(ref, entry) {
+    const key = ref && ref.key; if (!key) return;
+    deleteEntry(Object.assign({ _key: key }, entry), "undo").then(() => toast("Undone."), () => toast("Couldn't undo — check the connection."));
+}
+
+// Older versions saved "−" as a −1 row. Pair each one with the entry it cancelled (same person, type and day,
+// latest before it) and hide both, so every list, chart and report reads as if the entry was deleted.
+function netCorrections(rows) {
+    const neg = rows.filter(h => h && h.timestamp && (+h.count || 0) < 0).sort((a, b) => a.timestamp - b.timestamp);
+    if (!neg.length) return { rows, pairs: [] };
+    const used = new Set(), drop = new Set(), pairs = [];
+    const posBy = {};
+    rows.forEach(h => { if (h && h.timestamp && (+h.count || 0) > 0) { const k = (h.executive || "") + "|" + entryType(h) + "|" + dkey(new Date(h.timestamp)); (posBy[k] = posBy[k] || []).push(h); } });
+    Object.values(posBy).forEach(l => l.sort((a, b) => b.timestamp - a.timestamp));
+    for (const n of neg) {
+        const k = (n.executive || "") + "|" + entryType(n) + "|" + dkey(new Date(n.timestamp)), list = posBy[k] || [];
+        let need = Math.abs(+n.count || 0); const got = [];
+        for (const pass of [0, 1]) for (const p of list) {
+            if (need <= 0) break;
+            if (used.has(p) || (pass === 0 && p.timestamp > n.timestamp)) continue;
+            used.add(p); got.push(p); need -= (+p.count || 0);
+        }
+        drop.add(n); got.forEach(p => drop.add(p));
+        pairs.push({ neg: n, pos: got });
+    }
+    return { rows: rows.filter(h => !drop.has(h)), pairs };
+}
+// Manager clean-up: physically delete those old pairs; each one is logged against the person who pressed − at the time.
+async function cleanLegacyCorrections() {
+    if (!isManager() || !legacyPairs.length) return;
+    const n = legacyPairs.length;
+    if (!confirm(`Clean up ${n} old "−1" correction${n === 1 ? "" : "s"}?\n\nEach −1 and the entry it cancelled are deleted from the database and written to the deletion log. Totals stay exactly the same.`)) return;
+    let ok = 0, bad = 0;
+    for (const pr of legacyPairs.slice()) {
+        try {
+            for (const p of pr.pos) await deleteEntry(p, "cleanup", { deletedBy: pr.neg.submittedBy || pr.neg.executive || "Unknown", deletedAt: pr.neg.timestamp, deletedRole: "legacy", cleanedBy: getCurrentExec() || "", cleanedAt: Date.now() });
+            await window.dbRemove(R("walkins/" + pr.neg._key));
+            ok++;
+        } catch (e) { bad++; }
+    }
+    toast(bad ? `Cleaned ${ok} · ${bad} couldn't be removed (check Firebase rules)` : `✨ ${ok} old correction${ok === 1 ? "" : "s"} cleaned — records are tidy`, 5000);
+}
+// Deletions that fall in a date range (by when the entry was removed), for reports.
+function deletionsIn(startKey, endKey, cat) {
+    const all = deletionLog.filter(d => !d.restoredAt);
+    const fromLog = all.filter(d => { const k = dkey(new Date(d.deletedAt || 0)); return k >= startKey && k <= endKey && (!cat || cat === "all" || d.type === cat); });
+    const fromLegacy = legacyPairs.filter(pr => pr.pos.length).filter(pr => { const k = dkey(new Date(pr.neg.timestamp)); return k >= startKey && k <= endKey && (!cat || cat === "all" || entryType(pr.neg) === cat) && !all.some(d => pr.pos.some(p => p._key === d.key)); })
+        .map(pr => ({ executive: pr.neg.executive, type: entryType(pr.neg), count: (pr.pos[0] && +pr.pos[0].count) || 1, entryTs: pr.pos[0] ? pr.pos[0].timestamp : 0, entryBy: pr.pos[0] ? pr.pos[0].submittedBy : "", deletedBy: pr.neg.submittedBy || "Unknown", deletedAt: pr.neg.timestamp, how: "minus", legacy: true }));
+    return fromLog.concat(fromLegacy).sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+}
+const HOW_LBL = { minus: "pressed −", undo: "tapped Undo", manager: "manager bin", cleanup: "pressed − (old record)" };
 
 function calculateDistance(lat1, lon1, lat2, lon2) {
     const Rk = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
@@ -3366,6 +3503,25 @@ function buildInsights() {
             `${ranked[0].n} and ${ranked[1].n} handled ${p}% of this month's walk-ins${p >= 60 ? " — traffic is concentrated on two people." : "."}`);
     }
 
+    // v4.1 AI · target gap — what each remaining day needs against the current daily rate
+    const tgt = +settings.monthlyTarget || 0;
+    if (tgt > 0 && a.m < tgt) {
+        const dim = new Date(a.now.getFullYear(), a.now.getMonth() + 1, 0).getDate(), dl = Math.max(1, dim - a.now.getDate() + 1);
+        const need = (tgt - a.m) / dl, rate = a.m / Math.max(1, a.now.getDate() - (a.now.getHours() < 12 ? 1 : 0));
+        const lift = rate > 0 ? Math.round(((need - rate) / rate) * 100) : null;
+        add("🎯", lift === null || lift > 15 ? "warn" : lift <= 0 ? "up" : "info", "Target gap",
+            `${fmt(tgt - a.m)} more needed for the ${fmt(tgt)} target — ${r1(need)} a day for ${dl} day${dl === 1 ? "" : "s"}. ` +
+            (lift === null ? "No pace yet this month." : lift <= 0 ? `The current ${r1(rate)} a day already covers it.` : `That is ${lift}% above the current ${r1(rate)} a day.`));
+    } else if (tgt > 0) add("🎯", "up", "Target reached", `${fmt(a.m)} against a target of ${fmt(tgt)} — every entry from here is upside.`);
+    // v4.1 AI · star of the week
+    const wk = executives.map(n => ({ n, v: Math.max(0, (a.exec[n] || {}).week || 0) })).filter(x => x.v > 0).sort((x, y) => y.v - x.v);
+    if (wk.length >= 2 && wk[0].v > wk[1].v) add("⭐", "up", "Star of the week", `${wk[0].n} leads this week with ${fmt(wk[0].v)} walk-ins, ${fmt(wk[0].v - wk[1].v)} ahead of ${wk[1].n}.`);
+    // v4.1 AI · quiet streak — someone active who has gone several working days without an entry
+    if (isManager()) {
+        const quiet = executives.filter(n => !lockedUsers[n]).map(n => { const bd = (A.exec[n] || {}).byDay || {}; let gap = 0; for (let i = 1; i <= 7; i++) { const d = new Date(a.now); d.setDate(d.getDate() - i); if ((bd[dkey(d)] || 0) > 0) break; gap++; } return { n, gap }; }).filter(x => x.gap >= 3).sort((x, y) => y.gap - x.gap);
+        if (quiet.length) add("🔕", "warn", "Quiet streak", `${quiet.slice(0, 3).map(x => `${x.n} (${x.gap >= 7 ? "7+" : x.gap} days)`).join(", ")} ${quiet.length === 1 ? "has" : "have"} logged nothing recently. Worth a check-in.`);
+    }
+
     if (a.record.k) add("🏆", a.record.k === a.todayKey ? "up" : "info", "Record day",
         a.record.k === a.todayKey ? `Today is the best day on record with ${fmt(a.record.v)} walk-ins!` : `Best day on record: ${fmt(a.record.v)} walk-ins on ${shortDate(a.record.k)}.`);
 
@@ -3373,16 +3529,17 @@ function buildInsights() {
         const idle = executives.filter(n => !lockedUsers[n] && ((AT.exec[n] || {}).today || 0) <= 0);   // any channel counts
         if (idle.length && a.now.getHours() >= 12 && AT.d > 0)
             add("👀", "warn", "No entries yet today", `${idle.join(", ")} ${idle.length === 1 ? "has" : "have"} logged nothing today while marked active.`);
-        if (a.corrections || a.proxies)
-            add("🧾", a.corrections > 10 ? "warn" : "info", "Data quality (this month)",
-                `${a.corrections} correction${a.corrections === 1 ? "" : "s"} (−1 entries) and ${a.proxies} entr${a.proxies === 1 ? "y" : "ies"} logged on someone's behalf.`);
+        const som0 = new Date(); som0.setDate(1); const dm = deletionsIn(dkey(som0), dkey(new Date()), "all").length;
+        if (dm || a.proxies)
+            add("🧾", dm > 10 ? "warn" : "info", "Data quality (this month)",
+                `${dm} entr${dm === 1 ? "y" : "ies"} deleted (see Activity ▸ Deleted) and ${a.proxies} entr${a.proxies === 1 ? "y" : "ies"} logged on someone's behalf.`);
         try { DUTYUI.insights().forEach(x => add(x[0], x[1], x[2], x[3], true)); } catch (e) {}
     }
     return out;
 }
 function renderInsights() {
-    $("insights").innerHTML = buildInsights().map(i =>
-        `<div class="ins ${i.tone}"><span class="ins-ic">${({ up: "▲", down: "▼", warn: "!", info: "◆" })[i.tone] || "◆"}</span><div><b>${i.title}</b><p>${esc(i.raw ? i.text : relabel(i.text))}</p></div></div>`).join("");
+    $("insights").innerHTML = buildInsights().map((i, k) =>
+        `<div class="ins ${i.tone}" style="--i:${k}"><span class="ins-ic">${({ up: "▲", down: "▼", warn: "!", info: "◆" })[i.tone] || "◆"}</span><div><b>${i.title}</b><p>${esc(i.raw ? i.text : relabel(i.text))}</p></div></div>`).join("");
 }
 
 // ---------- Chart plumbing ----------
@@ -3663,8 +3820,9 @@ function renderActivityLog() {
     let rows = [...historyData].filter(e => e && e.timestamp).sort((a, b) => b.timestamp - a.timestamp);
     if (activityFilter === "today") rows = rows.filter(e => new Date(e.timestamp).toDateString() === todayStr);
     else if (activityFilter === "proxy") rows = rows.filter(e => e.submittedBy && e.executive && e.submittedBy !== e.executive);
-    else if (activityFilter === "minus") rows = rows.filter(e => (+e.count || 0) < 0);
+
     else if (activityFilter === "phone") rows = rows.filter(e => entryType(e) === "phone");
+    if (activityFilter === "deleted") { renderDeletionLog(q); return; }
     if (q) rows = rows.filter(e => String(e.executive || "").toLowerCase().includes(q) || String(e.submittedBy || "").toLowerCase().includes(q));
     $("al-count").innerText = `· ${rows.length} event${rows.length === 1 ? "" : "s"}`;
     if (!rows.length) { $("al-list").innerHTML = `<div class="empty">No activity to show${q ? " for that name" : " for this filter"}.</div>`; return; }
@@ -3674,7 +3832,7 @@ function renderActivityLog() {
         const minus = cnt < 0, proxy = who !== target, d = new Date(ev.timestamp), phone = entryType(ev) === "phone";
         const ini = who.split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase() || "?";
         const n = Math.abs(cnt), what = phone ? (n === 1 ? "phone inquiry" : "phone inquiries") : (n === 1 ? "walk-in" : "walk-ins");
-        const action = minus ? `removed <b>${n}</b> ${what} from` : `logged <b>${n}</b> ${what} for`;
+        const action = `logged <b>${n}</b> ${what} for`;
         const del = canDel && ev._key ? `<button type="button" class="adm-icon danger al-del" data-del-log="${esc(ev._key)}" title="Delete this entry permanently"><svg class="ai"><use href="#i-trash"/></svg></button>` : "";
         return `<div class="al-row${minus ? " minus" : ""}${proxy ? " proxy" : ""}${phone ? " phone" : ""}${del ? " has-del" : ""}">
             <div class="al-icon">${esc(ini)}</div>
@@ -3684,7 +3842,31 @@ function renderActivityLog() {
         </div>`;
     }).join("");
 }
-$("al-list").addEventListener("click", e => { const b = e.target.closest("[data-del-log]"); if (b) deleteLogEntry(b.dataset.delLog); });
+function renderDeletionLog(q) {
+    let rows = deletionsIn("0000-00-00", "9999-99-99", "all").concat(deletionLog.filter(d => d.restoredAt));
+    rows.sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+    if (q) rows = rows.filter(d => [d.executive, d.deletedBy, d.entryBy].some(x => String(x || "").toLowerCase().includes(q)));
+    $("al-count").innerText = `· ${rows.length} deletion${rows.length === 1 ? "" : "s"}`;
+    const lp = legacyPairs.length;
+    const clean = lp ? `<div class="al-clean"><span>🧹 <b>${lp}</b> old “−1” correction${lp === 1 ? " is" : "s are"} still stored in the database (hidden from every total and report).</span><button type="button" class="btn sm" data-clean-legacy>Clean up now</button></div>` : "";
+    if (!rows.length) { $("al-list").innerHTML = clean + `<div class="empty">No entries have been deleted${q ? " for that name" : ""}.</div>`; return; }
+    const tm = ts => { const d = new Date(ts); return `${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · ${d.toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}`; };
+    $("al-list").innerHTML = clean + rows.slice(0, 150).map(d => {
+        const who = d.deletedBy || "Unknown", ini = who.split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase() || "?";
+        const ph = d.type === "phone", n = Math.abs(+d.count || 1), what = ph ? (n === 1 ? "phone inquiry" : "phone inquiries") : (n === 1 ? "walk-in" : "walk-ins");
+        const own = who === d.executive, rest = d.restoredAt ? `<span class="al-tag ok">RESTORED</span>` : "";
+        return `<div class="al-row deleted${d.restoredAt ? " restored" : ""}">
+            <div class="al-icon">${esc(ini)}</div>
+            <div class="al-text"><b>${esc(who)}</b> deleted ${n > 1 ? `<b>${n}</b> ` : "a "}${what} ${own ? "of their own" : `logged for <span class="tgt">${esc(d.executive || "—")}</span>`}<span class="al-tag del">${esc(HOW_LBL[d.how] || d.how || "deleted")}</span>${rest}
+                <small class="al-orig">Entry was logged ${d.entryTs ? tm(d.entryTs) : "—"}${d.entryBy && d.entryBy !== d.executive ? ` by ${esc(d.entryBy)}` : ""}${d.cleanedBy ? ` · cleaned up by ${esc(d.cleanedBy)}` : ""}</small></div>
+            <div class="al-time">${tm(d.deletedAt || 0)}<em>${relativeTime(d.deletedAt || 0)}</em></div>
+        </div>`;
+    }).join("");
+}
+$("al-list").addEventListener("click", e => {
+    if (e.target.closest("[data-clean-legacy]")) { cleanLegacyCorrections(); return; }
+    const b = e.target.closest("[data-del-log]"); if (b) deleteLogEntry(b.dataset.delLog);
+});
 $("alSearch").addEventListener("input", e => { activitySearch = e.target.value; renderActivityLog(); });
 
 // Permanent removal of one walk-in / phone entry (manager-only, where enabled).
@@ -3695,7 +3877,7 @@ async function deleteLogEntry(key) {
     const n = +ev.count || 0, what = entryType(ev) === "phone" ? "phone inquiry" : "walk-in";
     const when = new Date(ev.timestamp).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     if (!confirm(`Permanently delete this entry?\n\n${ev.submittedBy || "Unknown"} → ${ev.executive || "—"}: ${n > 0 ? "+" : ""}${n} ${what} (${when})\n\nEvery total updates straight away. This can't be undone.`)) return;
-    try { await window.dbRemove(R("walkins/" + key)); toast("Entry deleted — totals updated"); }
+    try { await deleteEntry(ev, "manager"); toast("Entry deleted — totals updated · saved to the deletion log"); }
     catch (e) { alert("Couldn't delete that entry. Check the connection — or your Firebase rules may not allow deleting."); }
 }
 
@@ -3717,6 +3899,12 @@ function renderAdminEntries() {
             <div class="adm-person-txt"><b>${esc(h.executive || "—")}</b><small>${t} · ${ph ? "phone inquiry" : "walk-in"}${n < 0 ? " correction" : ""}${by}</small></div>
             <div class="adm-actions"><button type="button" class="adm-icon danger" data-act="del-entry" data-key="${esc(h._key)}" title="Delete this entry permanently"><svg class="ai"><use href="#i-trash"/></svg></button></div></div>`;
     }).join("") : `<div class="adm-empty">Nothing logged on this day${q ? " for that name" : ""}.</div>`;
+    const dels = deletionsIn(day, day, "all").filter(d => match(d.executive, d.deletedBy));
+    if (dels.length) $("admEntList").innerHTML += `<div class="adm-del-head">🗑 Deleted on this day · ${dels.length}</div>` + dels.map(d => {
+        const t = new Date(d.deletedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+        return `<div class="adm-person del"><span class="avatar" style="--av:var(--mute)">🗑</span>
+            <div class="adm-person-txt"><b>${esc(d.executive || "—")}</b><small>${t} · ${d.type === "phone" ? "phone inquiry" : "walk-in"} removed by ${esc(d.deletedBy || "Unknown")} (${esc(HOW_LBL[d.how] || d.how)})</small></div></div>`;
+    }).join("");
 }
 $("admEntDate").addEventListener("change", renderAdminEntries);
 $("admEntSearch").addEventListener("input", renderAdminEntries);
@@ -3793,6 +3981,7 @@ function idxRange(start, end) {
         }
     }
     out.days = out.keys.length;
+    out.dels = deletionsIn(dkey(start), dkey(end), catFilter).length;
     for (const nm in out.execs) out.execs[nm] = Math.max(0, out.execs[nm]);
     return out;
 }
@@ -3852,7 +4041,7 @@ function renderStudio() {
             stTile("Busiest hour", bh >= 0 ? hourRange(bh) : "—", bh >= 0 ? `${r1(bhv / cur.days)} walk-ins per day on average` : "walk-ins only"),
             stTile("Top executive", top ? esc(top.n) : "—", top && cur.total ? `${fmt(top.v)} · ${Math.round((top.v / cur.total) * 100)}% of total` : ""),
             stTile("Weekend share", weC && wdC && (weS + wdS) ? Math.round((weS / (weS + wdS)) * 100) + "%" : "—", weC && wdC ? `Sat–Sun ${r1(weS / weC)}/day · weekdays ${r1(wdS / wdC)}/day` : "needs weekdays and weekends"),
-            stTile("Entries logged", fmt(cur.n), `${cur.minus} correction${cur.minus === 1 ? "" : "s"} · ${cur.proxy} by someone else`)
+            stTile("Entries logged", fmt(cur.n), `${cur.dels} deleted · ${cur.proxy} by someone else`)
         ].join("");
         const t = [];
         if (hasPrev && tp !== null) t.push(tp > 3 ? `Traffic is <b>up ${tp}%</b> on the previous ${cur.days} days (${fmt(cur.total)} vs ${fmt(prev.total)}).`
@@ -3874,7 +4063,7 @@ function renderStudio() {
             if (mv.length > 1 && last.d <= -15) t.push(`Largest drop: <b>${esc(last.n)}</b>, down ${Math.abs(last.d)}% on the previous period.`);
         }
         if (cur.days - cur.active > 0 && cur.days >= 7) t.push(`${cur.days - cur.active} day${cur.days - cur.active === 1 ? "" : "s"} in this period had no ${many} recorded.`);
-        if (cur.n >= 20 && cur.minus / cur.n >= 0.1) t.push(`${Math.round((cur.minus / cur.n) * 100)}% of entries were corrections (−1 taps) — worth a reminder on logging.`);
+        if (cur.n >= 20 && cur.dels / (cur.n + cur.dels) >= 0.1) t.push(`${Math.round((cur.dels / (cur.n + cur.dels)) * 100)}% of entries were deleted after logging — worth a reminder on careful tapping.`);
         $("stTake").innerHTML = t.map(x => `<li>${x}</li>`).join("") || "<li>Not enough data in this period for takeaways yet.</li>";
     }
 
@@ -5374,6 +5563,7 @@ function exportData() {
         return A;
     }
     const cur = agg(recs), prev = agg(inRange(ps, pe)), hasPrev = prev.t > 0, r = n => Math.round(n * 10) / 10;
+    const delCur = deletionsIn(s, e, "all"); cur.dels = delCur.length; prev.dels = deletionsIn(ps, pe, "all").length;
     const names = [...new Set([...executives, ...Object.keys(cur.ex)])].filter(n => cur.ex[n] || executives.includes(n));
     const exT = n => cur.ex[n] ? pos(cur.ex[n].w) + pos(cur.ex[n].p) : 0, exP = n => prev.ex[n] ? pos(prev.ex[n].w) + pos(prev.ex[n].p) : 0;
     names.sort((a, b) => exT(b) - exT(a) || a.localeCompare(b));
@@ -5395,7 +5585,7 @@ function exportData() {
     if (dowAvg.length) add("Strongest weekday", `${dayNames[dowAvg[0].i]} — ${r(dowAvg[0].a)} inquiries a day on average`, null);
     if (dowAvg.length > 1) add("Quietest weekday", `${dayNames[dowAvg[dowAvg.length - 1].i]} — ${r(dowAvg[dowAvg.length - 1].a)} a day; a good day for follow-up calls`, null);
     if (cur.bestDay) add("Best single day", `${gb(cur.bestDay.k)} (${dayNames[D(cur.bestDay.k).getDay()]}) with ${cur.bestDay.v} inquiries`, null);
-    if (cur.corr) add("Corrections", `${cur.corr} correction (−1) entries in this period`, null);
+    if (cur.dels) add("Deleted entries", `${cur.dels} entr${cur.dels === 1 ? "y was" : "ies were"} deleted in this period (see the Deleted sheet)`, null);
 
     const sub = `${CFG.name} · ${nice(s)} – ${nice(e)} (${len} days)${hasPrev ? ` · compared with ${nice(ps)} – ${nice(pe)}` : ""} · generated ${new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}`;
     const K = (l, v, p, f, extra) => Object.assign({ l, v, prev: hasPrev ? p : null, chg: hasPrev && typeof v === "number" ? CH(v, p) : null, f }, extra || {});
@@ -5406,7 +5596,7 @@ function exportData() {
             { l: "Phone share", v: r(cur.phoneShare), prev: hasPrev ? r(prev.phoneShare) : null, f: "pct", chg: null, note: hasPrev ? `${cur.phoneShare >= prev.phoneShare ? "+" : ""}${r(cur.phoneShare - prev.phoneShare)} points` : "" },
             { l: "Peak hour (walk-ins)", v: cur.peak >= 0 ? hourRange(cur.peak) : "—", prev: hasPrev && prev.peak >= 0 ? hourRange(prev.peak) : null, chg: null },
             { l: "Busiest day", v: cur.bestDay ? `${gb(cur.bestDay.k)} · ${cur.bestDay.v}` : "—", prev: hasPrev && prev.bestDay ? `${gb(prev.bestDay.k)} · ${prev.bestDay.v}` : null, chg: null },
-            K("Corrections (−1 entries)", cur.corr, prev.corr, "int", { inverse: true })],
+            K("Deleted entries", cur.dels, prev.dels, "int", { inverse: true })],
         blocks: hl.length ? [{ title: "Highlights & analysis", cols: [{ h: "Topic", w: 22, bold: 1 }, { h: "Finding", w: 70, align: "left" }, { h: "Trend", w: 12, chg: 1 }], rows: hl }] : [],
         notes: [hasPrev ? "Green = improvement on the previous period of the same length · red = decline." : "No data in the previous period of the same length, so there is no comparison.",
             "Walk-in = customer in the showroom · Phone = phone inquiry. Hour and peak figures count physical walk-ins only."]
@@ -5460,7 +5650,16 @@ function exportData() {
             freeze: 1, filter: 1
         }]
     };
-    XP.save(XP.book([summary, team, daily, week, all]), `${CFG.report}_Report_${s}_to_${e}.xlsx`);
+    const sheets = [summary, team, daily, week, all];
+    if (isManager() && delCur.length) {
+        const f = ts => { const d = new Date(ts); return [d.toLocaleDateString("en-GB"), d.toLocaleTimeString("en-GB", { hour12: false })]; };
+        sheets.push({ name: "Deleted", title: "Deletion log — entries removed in this period", sub, tab: "B83A34",
+            blocks: [{ cols: [{ h: "Deleted on", w: 12 }, { h: "Time", w: 10 }, { h: "Deleted by", w: 22, align: "left" }, { h: "How", w: 22 }, { h: "Executive", w: 22, align: "left" }, { h: "Type", w: 14 }, { h: "Entry logged on", w: 14 }, { h: "Entry time", w: 10 }, { h: "Logged by", w: 22 }],
+                rows: delCur.map(d => [...f(d.deletedAt), d.deletedBy || "Unknown", HOW_LBL[d.how] || d.how || "", d.executive || "—", d.type === "phone" ? "Phone inquiry" : "Walk-in", ...(d.entryTs ? f(d.entryTs) : ["—", "—"]), d.entryBy || ""]),
+                freeze: 1, filter: 1 }],
+            notes: ["Deleted entries are not counted in any total. The − button removes the latest entry instead of logging a −1."] });
+    }
+    XP.save(XP.book(sheets), `${CFG.report}_Report_${s}_to_${e}.xlsx`);
     toast("Report downloaded");
 }
 
